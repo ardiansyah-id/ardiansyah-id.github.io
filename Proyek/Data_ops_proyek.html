@@ -1,0 +1,2821 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Ops Proyek</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #1e293b;
+      --text-strong: #0f172a;
+      --text-muted: #64748b;
+      --sky-50: #f0f9ff;
+      --sky-100: #e0f2fe;
+      --sky-200: #bae6fd;
+      --sky-300: #7dd3fc;
+      --sky-600: #0284c7;
+      --sky-700: #0369a1;
+      --cyan-400: #22d3ee;
+      --emerald-50: #ecfdf5;
+      --emerald-200: #a7f3d0;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --amber-600: #d97706;
+      --rose-100: #ffe4e6;
+      --rose-500: #f43f5e;
+      --rose-600: #e11d48;
+      --rose-700: #be123c;
+      --indigo-500: #6366f1;
+    }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .icon-sm {
+      width: 14px;
+      height: 14px;
+    }
+    .icon-lg {
+      width: 20px;
+      height: 20px;
+    }
+    .icon-xl {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--sky-600);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-strong);
+      line-height: 1.25;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: #334155;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s;
+      font-family: inherit;
+    }
+    .btn:hover {
+      background: #f8fafc;
+    }
+    .btn-excel {
+      background: var(--emerald-600);
+      border-color: var(--emerald-600);
+      color: #fff;
+      font-weight: 600;
+      padding: 8px 14px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+    .btn-excel:hover {
+      background: var(--emerald-700);
+      border-color: var(--emerald-700);
+    }
+    .btn-primary {
+      background: var(--sky-600);
+      border-color: var(--sky-600);
+      color: #fff;
+      font-weight: 600;
+      padding: 8px 14px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+    .btn-primary:hover {
+      background: var(--sky-700);
+      border-color: var(--sky-700);
+    }
+    .btn-secondary {
+      background: #f1f5f9;
+      border-color: transparent;
+      color: #334155;
+    }
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+    .btn-danger {
+      background: var(--rose-600);
+      border-color: var(--rose-600);
+      color: #fff;
+      font-weight: 600;
+    }
+    .btn-danger:hover {
+      background: var(--rose-700);
+      border-color: var(--rose-700);
+    }
+    .btn-icon {
+      padding: 4px;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-icon:hover.edit {
+      color: var(--sky-600);
+      background: var(--sky-50);
+    }
+    .btn-icon:hover.del {
+      color: var(--rose-600);
+      background: var(--rose-100);
+    }
+    .btn-quick-add {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 6px;
+      background: var(--sky-600);
+      border: none;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .btn-quick-add:hover {
+      background: var(--sky-700);
+    }
+
+    /* Main Layout */
+    .main-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 1024px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .header-inner, .main-wrap {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .stat-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-strong);
+    }
+    @media (min-width: 640px) {
+      .stat-value {
+        font-size: 24px;
+      }
+    }
+    .text-amber { color: var(--amber-600); }
+    .text-emerald { color: var(--emerald-600); }
+    .text-emerald-dark { color: var(--emerald-700); }
+    .text-rose { color: var(--rose-600); }
+    .text-sky { color: #0ea5e9; }
+    .text-indigo { color: var(--indigo-500); }
+
+    /* Search & Status Bar */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+    }
+    .filter-select {
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      color: var(--text-strong);
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .filter-select:focus {
+      outline: none;
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.25);
+    }
+    .group-pill {
+      display: inline-block;
+      background: var(--sky-50);
+      color: var(--sky-700);
+      border: 1px solid var(--sky-200);
+      padding: 2px 7px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .year-pill {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #475569;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 8px 36px;
+      font-size: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      color: var(--text-strong);
+      font-family: inherit;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.25);
+    }
+    .clear-search-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      padding: 2px;
+    }
+    .clear-search-btn:hover {
+      color: #475569;
+    }
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #94a3b8;
+      display: inline-block;
+    }
+    .sync-dot.online {
+      background: #10b981;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+    .sync-dot.syncing {
+      background: #f59e0b;
+    }
+    .sync-dot.error {
+      background: #e11d48;
+    }
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 8px;
+      max-height: 180px;
+      overflow: auto;
+      white-space: pre;
+    }
+    .badge-offline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+      border: 1px solid var(--emerald-200);
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-weight: 500;
+    }
+    .link-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 12px;
+      padding: 4px 6px;
+      font-family: inherit;
+    }
+    .link-btn:hover {
+      color: var(--text-strong);
+    }
+
+    /* Table Card */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+    .table-scroll {
+      overflow-x: auto;
+    }
+    table.recap-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+      min-width: 820px;
+    }
+    .recap-table thead tr {
+      background: rgba(224, 242, 254, 0.9);
+      color: var(--text-strong);
+      border-bottom: 2px solid var(--sky-300);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .recap-table th {
+      padding: 12px 16px;
+      font-weight: 700;
+      border-right: 1px solid var(--sky-200);
+    }
+    .recap-table th:last-child {
+      border-right: none;
+      padding: 12px;
+    }
+    .recap-table td {
+      padding: 10px 16px;
+      border-right: 1px solid var(--border);
+    }
+    .recap-table td:last-child {
+      border-right: none;
+    }
+    .row-entry {
+      border-bottom: 1px solid #f1f5f9;
+      transition: background-color 0.12s;
+    }
+    .row-entry:hover {
+      background-color: rgba(240, 249, 255, 0.55);
+    }
+    .cell-proyek-group {
+      background: var(--surface);
+      vertical-align: top;
+      font-weight: 600;
+      color: var(--text-strong);
+      padding: 12px 16px !important;
+    }
+    .cell-po-group {
+      background: var(--surface);
+      vertical-align: middle;
+      text-align: right;
+      font-weight: 600;
+      color: var(--text-strong);
+      padding: 12px 16px !important;
+    }
+    .cell-id-group {
+      background: var(--surface);
+      vertical-align: top;
+      text-align: center;
+      font-weight: 600;
+      color: #334155;
+      padding: 12px 16px !important;
+    }
+    .proyek-name-wrap {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .proyek-id-pill {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .row-quick-add {
+      background: rgba(248, 250, 252, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+    .row-quick-add td {
+      padding: 6px 8px;
+    }
+    .row-quick-add td:first-child {
+      padding: 8px 16px;
+      text-align: right;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .quick-input {
+      width: 100%;
+      padding: 5px 8px;
+      font-size: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      color: var(--text-strong);
+      font-family: inherit;
+    }
+    .quick-input:focus {
+      outline: none;
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 1px #0ea5e9;
+    }
+    .row-total {
+      border-top: 2px solid var(--cyan-400);
+      border-bottom: 4px solid var(--border);
+      background: rgba(248, 250, 252, 0.95);
+      font-weight: 700;
+    }
+    .cell-total-label {
+      text-align: center;
+      background: #e2e8f0;
+      color: var(--text-strong);
+      border-right: 1px solid var(--border-strong) !important;
+      letter-spacing: 0.04em;
+    }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+    .nowrap { white-space: nowrap; }
+
+    /* Empty State */
+    .empty-state {
+      padding: 56px 16px;
+      text-align: center;
+    }
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      background: #f1f5f9;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: var(--surface);
+      border-radius: 12px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+      width: 100%;
+      max-width: 448px;
+      overflow: hidden;
+    }
+    .modal-box-sm {
+      max-width: 384px;
+      padding: 20px;
+    }
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-strong);
+    }
+    .modal-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .po-choice-group {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .po-choice-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #334155;
+      cursor: pointer;
+      background: var(--surface);
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .po-choice-label:has(input:checked) {
+      border-color: var(--sky-600);
+      background: var(--sky-50);
+      color: var(--sky-700);
+      font-weight: 600;
+    }
+    .po-choice-label input[type="radio"] {
+      accent-color: var(--sky-600);
+      cursor: pointer;
+    }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .field-input {
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      color: var(--text-strong);
+      font-family: inherit;
+    }
+    .field-input:focus {
+      outline: none;
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.25);
+    }
+    .modal-footer {
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 60;
+      background: var(--text-strong);
+      color: #fff;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .print-shadow-none {
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Data Ops Proyek</h1>
+          <p class="brand-sub">Siap online &amp; offline — ekspor Excel (.xlsx) 1 Proyek ID = 1 Sheet</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-sync-settings" type="button" class="btn" title="Hubungkan ke Google Sheets untuk sinkronisasi online">
+          <span id="sync-dot" class="sync-dot"></span>
+          <span>Sync Sheets</span>
+        </button>
+        <button id="btn-export-xlsx" type="button" class="btn btn-excel" title="Unduh file Excel (.xlsx) dengan 1 sheet per Proyek ID">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <span>Export Excel (.xlsx)</span>
+        </button>
+        <button id="btn-export-csv" type="button" class="btn" title="Unduh format CSV">
+          <span>CSV</span>
+        </button>
+        <button id="btn-backup-json" type="button" class="btn" title="Unduh file backup data (.json)">
+          <svg class="icon text-sky" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          <span>Backup</span>
+        </button>
+        <button id="btn-restore-json" type="button" class="btn" title="Muat data dari file backup (.json)">
+          <svg class="icon text-indigo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+          <span>Restore</span>
+        </button>
+        <input id="input-restore-file" type="file" accept=".json,application/json" class="hidden" />
+        <button id="btn-print" type="button" class="btn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+          <span>Cetak</span>
+        </button>
+        <button id="btn-add-proyek" type="button" class="btn btn-primary">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          <span>Tambah Proyek</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- Summary Cards -->
+    <section class="stats-grid">
+      <div class="stat-card print-shadow-none">
+        <div class="stat-label">
+          <span>Total Proyek</span>
+          <svg class="icon text-sky no-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div id="stat-proyek" class="stat-value tabular-nums">0</div>
+      </div>
+
+      <div class="stat-card print-shadow-none">
+        <div class="stat-label">
+          <span>Total Nilai PO</span>
+          <svg class="icon text-indigo no-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
+        <div id="stat-po" class="stat-value tabular-nums">Rp 0</div>
+      </div>
+
+      <div class="stat-card print-shadow-none">
+        <div class="stat-label">
+          <span>Total Dana Keluar</span>
+          <svg class="icon text-amber no-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+        </div>
+        <div id="stat-keluar" class="stat-value text-amber tabular-nums">Rp 0</div>
+      </div>
+
+      <div class="stat-card print-shadow-none">
+        <div class="stat-label">
+          <span>Sisa Anggaran PO</span>
+          <svg class="icon text-emerald no-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+        </div>
+        <div id="stat-sisa" class="stat-value text-emerald tabular-nums">Rp 0</div>
+      </div>
+    </section>
+
+    <!-- Search & Quick Info Bar -->
+    <section class="toolbar no-print">
+      <div class="toolbar-left">
+        <div class="search-box">
+          <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Cari nama proyek, proyek ID, group, atau keterangan..."
+            class="search-input"
+          />
+          <button id="btn-clear-search" type="button" class="clear-search-btn hidden" title="Hapus pencarian">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <select id="filter-group" class="filter-select" title="Filter berdasarkan GROUP">
+          <option value="">Semua GROUP</option>
+        </select>
+        <select id="filter-bulan" class="filter-select" title="Filter berdasarkan Bulan">
+          <option value="">Semua Bulan</option>
+          <option value="01">Januari</option>
+          <option value="02">Februari</option>
+          <option value="03">Maret</option>
+          <option value="04">April</option>
+          <option value="05">Mei</option>
+          <option value="06">Juni</option>
+          <option value="07">Juli</option>
+          <option value="08">Agustus</option>
+          <option value="09">September</option>
+          <option value="10">Oktober</option>
+          <option value="11">November</option>
+          <option value="12">Desember</option>
+        </select>
+        <select id="filter-tahun" class="filter-select" title="Filter berdasarkan Tahun">
+          <option value="">Semua Tahun</option>
+        </select>
+      </div>
+
+      <div class="status-bar">
+        <span id="sync-status-badge" class="badge-offline">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span id="sync-status-text">Offline-Ready &amp; Tersimpan Lokal</span>
+        </span>
+        <button id="btn-sync-refresh" type="button" class="link-btn hidden" title="Ambil data terbaru dari Google Sheets">Muat Ulang Sheets</button>
+        <button id="btn-clear-all" type="button" class="link-btn">Kosongkan Data</button>
+      </div>
+    </section>
+
+    <!-- Main Recap Table -->
+    <section class="table-card print-shadow-none">
+      <div class="table-scroll">
+        <table class="recap-table">
+          <thead>
+            <tr>
+              <th style="width: 24%;">NAMA PROYEK</th>
+              <th class="text-right" style="width: 13%;">NILAI PO</th>
+              <th class="text-center" style="width: 10%;">PROYEK ID</th>
+              <th class="text-center" style="width: 13%;">TANGGAL</th>
+              <th class="text-right" style="width: 13%;">DANA KELUAR</th>
+              <th style="width: 21%;">KETERANGAN</th>
+              <th class="text-center no-print" style="width: 6%;">AKSI</th>
+            </tr>
+          </thead>
+          <tbody id="recap-tbody">
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">
+          <svg class="icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
+        </div>
+        <h3 id="empty-title" style="font-size: 14px; font-weight: 600; color: #1e293b;">Belum ada data proyek</h3>
+        <p id="empty-desc" style="font-size: 12px; color: #64748b; margin: 4px 0 16px;">Klik tombol "Tambah Proyek" untuk mulai mencatat data ops proyek (default tahun 2027).</p>
+        <button id="btn-empty-add" type="button" class="btn btn-primary" style="font-size: 12px;">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          <span>Tambah Proyek Pertama</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Tambah / Edit Proyek -->
+  <div id="modal-proyek" class="modal-backdrop hidden no-print">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modal-proyek-title" class="modal-title">Tambah Proyek Baru</h2>
+        <button id="btn-close-proyek-modal" type="button" class="btn-icon" aria-label="Tutup">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="form-proyek" class="modal-body">
+        <input type="hidden" id="proyek-edit-id" />
+        <div>
+          <label for="input-nama-proyek" class="field-label">NAMA PROYEK <span class="text-rose">*</span></label>
+          <input id="input-nama-proyek" type="text" required placeholder="Masukkan nama proyek..." class="field-input" />
+        </div>
+        <div>
+          <label for="input-proyek-id" class="field-label">PROYEK ID <span class="text-rose">*</span></label>
+          <input id="input-proyek-id" type="text" required placeholder="Contoh: PRJ001" class="field-input" style="text-transform: uppercase;" />
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label for="input-bulan" class="field-label">BULAN REKAP <span class="text-rose">*</span></label>
+            <select id="input-bulan" class="field-input" required>
+              <option value="01">Januari</option>
+              <option value="02">Februari</option>
+              <option value="03">Maret</option>
+              <option value="04">April</option>
+              <option value="05">Mei</option>
+              <option value="06">Juni</option>
+              <option value="07">Juli</option>
+              <option value="08">Agustus</option>
+              <option value="09">September</option>
+              <option value="10">Oktober</option>
+              <option value="11">November</option>
+              <option value="12">Desember</option>
+            </select>
+          </div>
+          <div>
+            <label for="input-tahun" class="field-label">TAHUN REKAP <span class="text-rose">*</span></label>
+            <input id="input-tahun" type="number" min="2000" max="2100" required placeholder="2027" class="field-input tabular-nums" />
+          </div>
+        </div>
+        <div>
+          <label for="input-group" class="field-label">GROUP <span class="text-rose">*</span></label>
+          <select id="input-group" class="field-input">
+            <option value="Group A">Group A</option>
+            <option value="Group B">Group B</option>
+            <option value="Group C">Group C</option>
+            <option value="__custom__">Lainnya (Isi Sendiri)...</option>
+          </select>
+          <input id="input-group-custom" type="text" placeholder="Ketik nama group..." class="field-input hidden" style="margin-top: 8px;" />
+        </div>
+        <div>
+          <span class="field-label">NILAI PO (Rp)</span>
+          <div class="po-choice-group">
+            <label class="po-choice-label">
+              <input type="radio" name="po-mode" id="po-mode-has" value="has" checked />
+              <span>Sudah ada nilai</span>
+            </label>
+            <label class="po-choice-label">
+              <input type="radio" name="po-mode" id="po-mode-none" value="none" />
+              <span>Belum ada nilai</span>
+            </label>
+          </div>
+          <div id="wrap-nilai-po">
+            <input id="input-nilai-po" type="text" inputmode="numeric" required placeholder="Contoh: 10.000.000" class="field-input text-right tabular-nums" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-cancel-proyek" type="button" class="btn btn-secondary">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Proyek</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Baris Dana Keluar -->
+  <div id="modal-entry" class="modal-backdrop hidden no-print">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modal-entry-title" class="modal-title">Edit Pengeluaran</h2>
+        <button id="btn-close-entry-modal" type="button" class="btn-icon" aria-label="Tutup">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="form-entry" class="modal-body">
+        <input type="hidden" id="entry-proyek-id" />
+        <input type="hidden" id="entry-edit-id" />
+        <div class="form-grid-2">
+          <div>
+            <label for="input-entry-tanggal" class="field-label">TANGGAL <span class="text-rose">*</span></label>
+            <input id="input-entry-tanggal" type="date" required class="field-input" />
+          </div>
+          <div>
+            <label for="input-entry-dana" class="field-label">DANA KELUAR (Rp) <span class="text-rose">*</span></label>
+            <input id="input-entry-dana" type="text" inputmode="numeric" required placeholder="400.000" class="field-input text-right tabular-nums" />
+          </div>
+        </div>
+        <div>
+          <label for="input-entry-ket" class="field-label">KETERANGAN <span class="text-rose">*</span></label>
+          <input id="input-entry-ket" type="text" required placeholder="Contoh: DANA SURVEY" class="field-input" />
+        </div>
+        <div class="modal-footer">
+          <button id="btn-cancel-entry" type="button" class="btn btn-secondary">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Konfirmasi Hapus / Kosongkan -->
+  <div id="modal-confirm" class="modal-backdrop hidden no-print">
+    <div class="modal-box modal-box-sm">
+      <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px;">
+        <div style="width: 36px; height: 36px; border-radius: 9999px; background: #ffe4e6; color: #e11d48; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        </div>
+        <div>
+          <h3 id="confirm-title" style="font-size: 14px; font-weight: 700; color: #0f172a;">Konfirmasi</h3>
+          <p id="confirm-message" style="font-size: 12px; color: #475569; margin-top: 4px;">Apakah Anda yakin ingin melanjutkan?</p>
+        </div>
+      </div>
+      <div class="modal-footer" style="padding-top: 0;">
+        <button id="btn-confirm-cancel" type="button" class="btn btn-secondary" style="font-size: 12px;">Batal</button>
+        <button id="btn-confirm-ok" type="button" class="btn btn-danger" style="font-size: 12px;">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Verifikasi / Buat / Ganti Password Kosongkan Data -->
+  <div id="modal-password" class="modal-backdrop hidden no-print">
+    <div class="modal-box modal-box-sm">
+      <div class="modal-header" style="padding: 14px 18px;">
+        <h2 id="password-modal-title" class="modal-title" style="font-size: 15px;">Verifikasi Password</h2>
+        <button id="btn-close-password-modal" type="button" class="btn-icon" aria-label="Tutup">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="form-password" class="modal-body" style="padding: 16px 18px; gap: 12px;">
+        <p id="password-modal-desc" style="font-size: 12px; color: #475569;">Masukkan password untuk mengosongkan semua data proyek:</p>
+
+        <!-- Mode: Verify -->
+        <div id="pwd-fields-verify">
+          <label for="input-clear-password" class="field-label">Password</label>
+          <input id="input-clear-password" type="password" placeholder="Masukkan password..." class="field-input" autocomplete="off" />
+          <div style="margin-top: 8px; text-align: right;">
+            <button id="btn-switch-change-pwd" type="button" class="link-btn" style="padding: 0; font-size: 12px; color: #0284c7;">Ganti Password</button>
+          </div>
+        </div>
+
+        <!-- Mode: Create -->
+        <div id="pwd-fields-create" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
+          <div>
+            <label for="input-new-password" class="field-label">Password Baru <span class="text-rose">*</span></label>
+            <input id="input-new-password" type="password" placeholder="Minimal 4 karakter..." class="field-input" autocomplete="off" />
+          </div>
+          <div>
+            <label for="input-confirm-password" class="field-label">Konfirmasi Password <span class="text-rose">*</span></label>
+            <input id="input-confirm-password" type="password" placeholder="Ulangi password baru..." class="field-input" autocomplete="off" />
+          </div>
+        </div>
+
+        <!-- Mode: Change -->
+        <div id="pwd-fields-change" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
+          <div>
+            <label for="input-old-password" class="field-label">Password Lama <span class="text-rose">*</span></label>
+            <input id="input-old-password" type="password" placeholder="Masukkan password lama..." class="field-input" autocomplete="off" />
+          </div>
+          <div>
+            <label for="input-change-new-password" class="field-label">Password Baru <span class="text-rose">*</span></label>
+            <input id="input-change-new-password" type="password" placeholder="Minimal 4 karakter..." class="field-input" autocomplete="off" />
+          </div>
+          <div>
+            <label for="input-change-confirm-password" class="field-label">Konfirmasi Password Baru <span class="text-rose">*</span></label>
+            <input id="input-change-confirm-password" type="password" placeholder="Ulangi password baru..." class="field-input" autocomplete="off" />
+          </div>
+        </div>
+
+        <p id="password-error" class="hidden" style="font-size: 12px; color: #e11d48; margin-top: 2px; font-weight: 500;"></p>
+
+        <div class="modal-footer" style="padding-top: 4px;">
+          <button id="btn-password-cancel" type="button" class="btn btn-secondary" style="font-size: 12px;">Batal</button>
+          <button id="btn-password-submit" type="submit" class="btn btn-danger" style="font-size: 12px;">Lanjutkan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Pengaturan Sync Google Sheets -->
+  <div id="modal-sync" class="modal-backdrop hidden no-print">
+    <div class="modal-box" style="max-width: 560px;">
+      <div class="modal-header">
+        <h2 class="modal-title">Sinkronisasi Online (Google Sheets)</h2>
+        <button id="btn-close-sync-modal" type="button" class="btn-icon" aria-label="Tutup">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 12px; color: #475569;">
+          Hubungkan file ini ke satu <strong>Google Sheet</strong> baru agar Anda dan tim bisa memakai link/file yang sama dan data otomatis muncul di dashboard masing-masing. Jika kosong, aplikasi tetap berjalan normal secara offline.
+        </p>
+
+        <div>
+          <label for="input-gsheet-url" class="field-label">URL Web App Google Apps Script</label>
+          <input id="input-gsheet-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="field-input" />
+        </div>
+
+        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#334155;cursor:pointer;">
+          <input id="chk-auto-refresh" type="checkbox" checked style="accent-color:#0284c7;" />
+          <span>Otomatis cek data terbaru dari Google Sheets setiap 30 detik</span>
+        </label>
+
+        <div style="border-top: 1px solid #e2e8f0; padding-top: 12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <span style="font-size:12px;font-weight:600;color:#0f172a;">Cara Pasang di Google Sheets (1x saja):</span>
+            <button id="btn-copy-gas" type="button" class="btn" style="padding:4px 10px;font-size:11px;">Salin Kode Script</button>
+          </div>
+          <ol style="font-size:11px;color:#475569;padding-left:16px;margin-bottom:8px;line-height:1.5;">
+            <li>Buka Google Sheet baru → menu <strong>Extensions</strong> → <strong>Apps Script</strong>.</li>
+            <li>Hapus isi lama, tempel kode di bawah ini, lalu klik <strong>Save</strong>.</li>
+            <li>Klik <strong>Deploy</strong> → <strong>New deployment</strong> → pilih tipe <strong>Web app</strong>.</li>
+            <li>Set <em>Execute as</em>: <strong>Me</strong>, <em>Who has access</em>: <strong>Anyone</strong> → klik <strong>Deploy</strong>, lalu salin URL Web App ke kolom di atas.</li>
+          </ol>
+          <pre id="gas-code-block" class="code-box"></pre>
+        </div>
+
+        <div class="modal-footer" style="justify-content: space-between;">
+          <button id="btn-sync-disconnect" type="button" class="btn btn-secondary" style="font-size:12px;color:#e11d48;">Putuskan Koneksi</button>
+          <div style="display:flex;gap:8px;">
+            <button id="btn-cancel-sync" type="button" class="btn btn-secondary">Tutup</button>
+            <button id="btn-sync-now" type="button" class="btn btn-primary">Simpan &amp; Sinkronkan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden no-print">
+    <svg class="icon" style="color: #34d399;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toast-text">Tersimpan</span>
+  </div>
+
+  <script>
+    const DEFAULT_YEAR = 2027;
+    const STORAGE_KEY = 'data_ops_proyek_v1';
+    const SYNC_URL_KEY = 'data_ops_proyek_gsheet_url_v1';
+    const SYNC_AUTO_KEY = 'data_ops_proyek_gsheet_auto_v1';
+    const CLEAR_PWD_KEY = 'data_ops_proyek_clear_pwd_v1';
+    const DEFAULT_GSHEET_URL = '';
+    const CLEAR_PWD_STORAGE_KEY = CLEAR_PWD_KEY;
+
+    const GAS_SCRIPT_TEMPLATE = `function getSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('Database_Proyek');
+  if (!sheet) {
+    sheet = ss.insertSheet('Database_Proyek');
+    sheet.appendRow(['id', 'proyekId', 'namaProyek', 'group', 'bulan', 'tahun', 'nilaiPo', 'entriesJson', 'updatedAt']);
+  }
+  return sheet;
+}
+
+function doGet() {
+  var sheet = getSheet_();
+  var values = sheet.getDataRange().getValues();
+  var projects = [];
+  for (var i = 1; i < values.length; i++) {
+    var r = values[i];
+    if (!r[0]) continue;
+    var entries = [];
+    try { entries = JSON.parse(r[7] || '[]'); } catch (e) {}
+    projects.push({
+      id: String(r[0]),
+      proyekId: String(r[1] || ''),
+      namaProyek: String(r[2] || ''),
+      group: String(r[3] || 'Group A'),
+      bulan: String(r[4] || '01'),
+      tahun: Number(r[5]) || ${DEFAULT_YEAR},
+      nilaiPo: (r[6] === '' || r[6] === null) ? null : Number(r[6]),
+      entries: entries
+    });
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, projects: projects }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var payload = JSON.parse(e.postData.contents || '{}');
+  var projects = Array.isArray(payload.projects) ? payload.projects : [];
+  var sheet = getSheet_();
+  sheet.clearContents();
+  sheet.appendRow(['id', 'proyekId', 'namaProyek', 'group', 'bulan', 'tahun', 'nilaiPo', 'entriesJson', 'updatedAt']);
+  var now = new Date().toISOString();
+  if (projects.length > 0) {
+    var rows = projects.map(function(p) {
+      return [
+        p.id || '',
+        p.proyekId || '',
+        p.namaProyek || '',
+        p.group || 'Group A',
+        p.bulan || '01',
+        p.tahun || ${DEFAULT_YEAR},
+        (p.nilaiPo === null || p.nilaiPo === undefined) ? '' : Number(p.nilaiPo),
+        JSON.stringify(p.entries || []),
+        now
+      ];
+    });
+    sheet.getRange(2, 1, rows.length, 9).setValues(rows);
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, count: projects.length }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+    const ICON_PENCIL = '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>';
+    const ICON_TRASH = '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>';
+    const ICON_PLUS = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>';
+
+    const PRESET_GROUPS = ['Group A', 'Group B', 'Group C'];
+    const BULAN_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const BULAN_FULL = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+    let projects = [];
+    let searchQuery = '';
+    let selectedGroup = '';
+    let selectedMonth = '';
+    let selectedYear = '';
+    let pendingConfirmAction = null;
+    let toastTimer = null;
+    let gsheetUrl = '';
+    let autoRefresh = true;
+    let syncTimer = null;
+    let isSyncing = false;
+    let passwordModalMode = 'verify'; // 'create' | 'verify' | 'change'
+
+    function getProjectMonth(p) {
+      if (p && p.bulan) return String(p.bulan).padStart(2, '0');
+      if (p && Array.isArray(p.entries) && p.entries.length > 0 && p.entries[0].tanggal) {
+        const m = getEntryMonth(p.entries[0]);
+        if (m) return m;
+      }
+      return String(new Date().getMonth() + 1).padStart(2, '0');
+    }
+
+    function normalizeProject(p) {
+      return {
+        id: p.id || ('prj-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
+        namaProyek: String(p.namaProyek || p.nameSite || '').trim(),
+        proyekId: String(p.proyekId || p.siteId || '').trim().toUpperCase(),
+        group: String(p.group || p.region || 'Group A').trim(),
+        bulan: p.bulan ? String(p.bulan).padStart(2, '0') : getProjectMonth(p),
+        tahun: Number(p.tahun) || DEFAULT_YEAR,
+        nilaiPo: (p.nilaiPo === null || p.nilaiPo === undefined || p.nilaiPo === '') ? null : Number(p.nilaiPo),
+        entries: Array.isArray(p.entries) ? p.entries : []
+      };
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            projects = parsed.map(normalizeProject);
+            return;
+          }
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+      projects = [];
+    }
+
+    function saveData(skipPush = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+      } catch (e) {
+        // Ignore storage errors
+      }
+      if (!skipPush && gsheetUrl) {
+        syncPush(true);
+      }
+    }
+
+    function loadSyncConfig() {
+      try {
+        const storedUrl = localStorage.getItem(SYNC_URL_KEY);
+        gsheetUrl = storedUrl !== null ? storedUrl : DEFAULT_GSHEET_URL;
+        const autoVal = localStorage.getItem(SYNC_AUTO_KEY);
+        autoRefresh = autoVal === null ? true : (autoVal === '1');
+      } catch (e) {
+        gsheetUrl = DEFAULT_GSHEET_URL;
+      }
+    }
+
+    function saveSyncConfig() {
+      try {
+        localStorage.setItem(SYNC_URL_KEY, gsheetUrl);
+        localStorage.setItem(SYNC_AUTO_KEY, autoRefresh ? '1' : '0');
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function setSyncState(state, textMsg) {
+      const dot = document.getElementById('sync-dot');
+      const statusText = document.getElementById('sync-status-text');
+      const refreshBtn = document.getElementById('btn-sync-refresh');
+      if (!dot || !statusText || !refreshBtn) return;
+
+      dot.className = 'sync-dot' + (state === 'online' ? ' online' : state === 'syncing' ? ' syncing' : state === 'error' ? ' error' : '');
+      statusText.textContent = textMsg;
+      refreshBtn.classList.toggle('hidden', !gsheetUrl);
+    }
+
+    function isUserEditing() {
+      const active = document.activeElement;
+      const tbody = document.getElementById('recap-tbody');
+      if (active && tbody && tbody.contains(active) && (active.tagName === 'INPUT' || active.tagName === 'SELECT' || active.tagName === 'TEXTAREA')) {
+        return true;
+      }
+      const modals = ['modal-proyek', 'modal-entry', 'modal-confirm', 'modal-sync', 'modal-password'];
+      for (const id of modals) {
+        const m = document.getElementById(id);
+        if (m && !m.classList.contains('hidden')) return true;
+      }
+      const pendingInputs = document.querySelectorAll('.quick-dana-input, .quick-ket-input');
+      for (const el of pendingInputs) {
+        if (el.value && el.value.trim() !== '') return true;
+      }
+      return false;
+    }
+
+    function restartAutoRefresh() {
+      if (syncTimer) {
+        clearInterval(syncTimer);
+        syncTimer = null;
+      }
+      if (gsheetUrl && autoRefresh) {
+        syncTimer = setInterval(() => {
+          if (!isSyncing && !isUserEditing()) syncPull(true);
+        }, 30000);
+      }
+    }
+
+    function getStoredClearPassword() {
+      try {
+        return localStorage.getItem(CLEAR_PWD_STORAGE_KEY) || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function setStoredClearPassword(pwd) {
+      try {
+        localStorage.setItem(CLEAR_PWD_STORAGE_KEY, pwd);
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+    // Password Modal (Create / Verify / Change)
+    function setPasswordModalMode(mode) {
+      passwordModalMode = mode;
+      const title = document.getElementById('password-modal-title');
+      const desc = document.getElementById('password-modal-desc');
+      const verifyWrap = document.getElementById('pwd-fields-verify');
+      const createWrap = document.getElementById('pwd-fields-create');
+      const changeWrap = document.getElementById('pwd-fields-change');
+      const submitBtn = document.getElementById('btn-password-submit');
+      const error = document.getElementById('password-error');
+
+      error.classList.add('hidden');
+      error.textContent = '';
+
+      verifyWrap.classList.add('hidden');
+      createWrap.classList.add('hidden');
+      changeWrap.classList.add('hidden');
+
+      let focusEl = null;
+
+      if (mode === 'create') {
+        title.textContent = 'Buat Password Kosongkan Data';
+        desc.textContent = 'Belum ada password tersimpan. Buat password baru (minimal 4 karakter) untuk melindungi tombol Kosongkan Data.';
+        createWrap.classList.remove('hidden');
+        document.getElementById('input-new-password').value = '';
+        document.getElementById('input-confirm-password').value = '';
+        submitBtn.textContent = 'Simpan Password';
+        submitBtn.className = 'btn btn-primary';
+        focusEl = document.getElementById('input-new-password');
+      } else if (mode === 'change') {
+        title.textContent = 'Ganti Password';
+        desc.textContent = 'Masukkan password lama dan password baru (minimal 4 karakter).';
+        changeWrap.classList.remove('hidden');
+        document.getElementById('input-old-password').value = '';
+        document.getElementById('input-change-new-password').value = '';
+        document.getElementById('input-change-confirm-password').value = '';
+        submitBtn.textContent = 'Simpan Perubahan';
+        submitBtn.className = 'btn btn-primary';
+        focusEl = document.getElementById('input-old-password');
+      } else {
+        title.textContent = 'Verifikasi Password';
+        desc.textContent = 'Masukkan password untuk mengosongkan semua data proyek:';
+        verifyWrap.classList.remove('hidden');
+        document.getElementById('input-clear-password').value = '';
+        submitBtn.textContent = 'Lanjutkan';
+        submitBtn.className = 'btn btn-danger';
+        focusEl = document.getElementById('input-clear-password');
+      }
+
+      if (focusEl) setTimeout(() => focusEl.focus(), 50);
+    }
+
+    function openPasswordModal() {
+      const modal = document.getElementById('modal-password');
+      const hasPwd = getStoredClearPassword().length > 0;
+      setPasswordModalMode(hasPwd ? 'verify' : 'create');
+      modal.classList.remove('hidden');
+    }
+
+    function closePasswordModal() {
+      document.getElementById('modal-password').classList.add('hidden');
+    }
+
+    function showPasswordError(msg, focusEl) {
+      const error = document.getElementById('password-error');
+      error.textContent = msg;
+      error.classList.remove('hidden');
+      if (focusEl) {
+        focusEl.focus();
+        if (typeof focusEl.select === 'function') focusEl.select();
+      }
+    }
+
+    async function syncPull(silent = false) {
+      if (!gsheetUrl) return;
+      isSyncing = true;
+      setSyncState('syncing', 'Menyinkronkan...');
+      try {
+        const res = await fetch(gsheetUrl, { method: 'GET' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const incomingRaw = data && Array.isArray(data.projects) ? data.projects : (data && Array.isArray(data.sites) ? data.sites : null);
+        if (data && data.ok && incomingRaw) {
+          if (silent && isUserEditing()) {
+            setSyncState('online', 'Terhubung ke Google Sheets');
+            return;
+          }
+          if (incomingRaw.length > 0) {
+            const incoming = incomingRaw.map(normalizeProject);
+            const changed = JSON.stringify(incoming) !== JSON.stringify(projects);
+            if (changed) {
+              projects = incoming;
+              saveData(true);
+              render();
+            }
+            if (!silent) showToast('Data diperbarui dari Google Sheets');
+          } else if (projects.length > 0) {
+            await syncPush(true);
+            if (!silent) showToast('Data awal dikirim ke Google Sheets');
+          }
+          setSyncState('online', 'Terhubung ke Google Sheets');
+        } else {
+          throw new Error('Format respons tidak sesuai');
+        }
+      } catch (err) {
+        setSyncState('error', 'Gagal sync (tersimpan lokal)');
+        if (!silent) showToast('Gagal terhubung ke Google Sheets');
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    async function syncPush(silent = false) {
+      if (!gsheetUrl) return;
+      isSyncing = true;
+      setSyncState('syncing', 'Menyimpan ke Sheets...');
+      try {
+        const res = await fetch(gsheetUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ projects })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && data.ok) {
+          setSyncState('online', 'Terhubung ke Google Sheets');
+          if (!silent) showToast('Tersimpan ke Google Sheets');
+        } else {
+          throw new Error('Gagal menyimpan');
+        }
+      } catch (err) {
+        setSyncState('error', 'Offline / Gagal sync (tersimpan lokal)');
+        if (!silent) showToast('Gagal mengirim ke Google Sheets');
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    function openSyncModal() {
+      document.getElementById('input-gsheet-url').value = gsheetUrl;
+      document.getElementById('chk-auto-refresh').checked = autoRefresh;
+      document.getElementById('gas-code-block').textContent = GAS_SCRIPT_TEMPLATE;
+      document.getElementById('modal-sync').classList.remove('hidden');
+    }
+
+    function closeSyncModal() {
+      document.getElementById('modal-sync').classList.add('hidden');
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Kode Apps Script disalin')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Kode Apps Script disalin');
+      } catch (e) {
+        showToast('Gagal menyalin otomatis, silakan blok manual');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function formatRibuan(num) {
+      const n = Number(num) || 0;
+      return n.toLocaleString('id-ID');
+    }
+
+    function formatRupiah(num) {
+      const n = Number(num) || 0;
+      const prefix = n < 0 ? '-Rp ' : 'Rp ';
+      return prefix + Math.abs(n).toLocaleString('id-ID');
+    }
+
+    function hasNilaiPo(p) {
+      return p && p.nilaiPo !== null && p.nilaiPo !== undefined && p.nilaiPo !== '';
+    }
+
+    function getProjectGroup(p) {
+      return (p && p.group && String(p.group).trim()) ? String(p.group).trim() : 'Group A';
+    }
+
+    function getProjectYear(p) {
+      if (p && p.tahun) return Number(p.tahun);
+      if (p && Array.isArray(p.entries) && p.entries.length > 0 && p.entries[0].tanggal) {
+        const y = parseInt(String(p.entries[0].tanggal).slice(0, 4), 10);
+        if (!isNaN(y)) return y;
+      }
+      return DEFAULT_YEAR;
+    }
+
+    function getEntryMonth(entry) {
+      if (!entry || !entry.tanggal) return '';
+      const parts = String(entry.tanggal).split('-');
+      return parts.length === 3 ? parts[1] : '';
+    }
+
+    function getEntryYear(entry) {
+      if (!entry || !entry.tanggal) return '';
+      const parts = String(entry.tanggal).split('-');
+      return parts.length === 3 ? parts[0] : '';
+    }
+
+    function getFilteredProjects() {
+      const q = searchQuery.trim().toLowerCase();
+      const result = [];
+
+      projects.forEach(p => {
+        const grp = getProjectGroup(p);
+        const bln = getProjectMonth(p);
+        const yr = String(getProjectYear(p));
+        if (selectedGroup && grp !== selectedGroup) return;
+
+        let visibleEntries = Array.isArray(p.entries) ? p.entries : [];
+
+        if (selectedMonth) {
+          const entryMatchesMonth = visibleEntries.filter(e => getEntryMonth(e) === selectedMonth);
+          if (bln !== selectedMonth && entryMatchesMonth.length === 0) {
+            return;
+          }
+          if (entryMatchesMonth.length > 0) {
+            visibleEntries = entryMatchesMonth;
+          }
+        }
+        if (selectedYear) {
+          const entryMatchesYear = visibleEntries.filter(e => getEntryYear(e) === selectedYear);
+          if (yr !== selectedYear && entryMatchesYear.length === 0) {
+            return;
+          }
+          if (entryMatchesYear.length > 0) {
+            visibleEntries = entryMatchesYear;
+          }
+        }
+
+        if (q) {
+          const monthName = BULAN_FULL[parseInt(bln, 10) - 1] || '';
+          const matchProyek =
+            p.namaProyek.toLowerCase().includes(q) ||
+            p.proyekId.toLowerCase().includes(q) ||
+            grp.toLowerCase().includes(q) ||
+            monthName.toLowerCase().includes(q) ||
+            yr.includes(q);
+          const matchEntry = visibleEntries.some(e =>
+            e.keterangan.toLowerCase().includes(q) ||
+            formatTanggalID(e.tanggal).toLowerCase().includes(q)
+          );
+          if (!matchProyek && !matchEntry) return;
+        }
+
+        result.push({
+          ...p,
+          entries: visibleEntries
+        });
+      });
+
+      return result;
+    }
+
+    function populateFilters() {
+      const groupSel = document.getElementById('filter-group');
+      const yearSel = document.getElementById('filter-tahun');
+      if (!groupSel || !yearSel) return;
+
+      const groupSet = new Set(PRESET_GROUPS);
+      const yearSet = new Set([DEFAULT_YEAR]);
+      projects.forEach(p => {
+        groupSet.add(getProjectGroup(p));
+        yearSet.add(getProjectYear(p));
+        if (Array.isArray(p.entries)) {
+          p.entries.forEach(e => {
+            const ey = parseInt(getEntryYear(e), 10);
+            if (!isNaN(ey)) yearSet.add(ey);
+          });
+        }
+      });
+
+      const groups = Array.from(groupSet);
+      groupSel.innerHTML = '<option value="">Semua GROUP</option>' +
+        groups.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
+      groupSel.value = selectedGroup;
+
+      const years = Array.from(yearSet).sort((a, b) => b - a);
+      yearSel.innerHTML = '<option value="">Semua Tahun</option>' +
+        years.map(y => `<option value="${y}">Tahun ${y}</option>`).join('');
+      yearSel.value = selectedYear;
+    }
+
+    function parseNumericInput(val) {
+      const digits = String(val || '').replace(/[^\d]/g, '');
+      return digits ? parseInt(digits, 10) : 0;
+    }
+
+    function formatTanggalID(isoDate) {
+      if (!isoDate) return '-';
+      const parts = isoDate.split('-');
+      if (parts.length !== 3) return isoDate;
+      const year = parts[0];
+      const monthIdx = parseInt(parts[1], 10) - 1;
+      const day = parseInt(parts[2], 10);
+      if (isNaN(monthIdx) || monthIdx < 0 || monthIdx > 11 || isNaN(day)) return isoDate;
+      return `${day} ${BULAN_ID[monthIdx]} ${year}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeXml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toast-text');
+      text.textContent = msg;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    function getTodayISO() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function attachNumericFormatter(inputEl) {
+      if (!inputEl) return;
+      inputEl.addEventListener('input', () => {
+        const val = parseNumericInput(inputEl.value);
+        inputEl.value = val > 0 ? formatRibuan(val) : '';
+      });
+    }
+
+    function getFilterPeriodSuffix() {
+      const parts = [];
+      if (selectedGroup) parts.push(selectedGroup.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+      if (selectedMonth) {
+        const idx = parseInt(selectedMonth, 10) - 1;
+        if (idx >= 0 && idx < 12) parts.push(BULAN_FULL[idx].toLowerCase());
+      }
+      parts.push(selectedYear || DEFAULT_YEAR);
+      return parts.join('-');
+    }
+
+    function render() {
+      populateFilters();
+      const filteredProjects = getFilteredProjects();
+
+      let totalPo = 0;
+      let totalKeluar = 0;
+      let totalKeluarWithPo = 0;
+      filteredProjects.forEach(p => {
+        const pHasPo = hasNilaiPo(p);
+        if (pHasPo) {
+          totalPo += Number(p.nilaiPo) || 0;
+        }
+        p.entries.forEach(e => {
+          const val = Number(e.danaKeluar) || 0;
+          totalKeluar += val;
+          if (pHasPo) totalKeluarWithPo += val;
+        });
+      });
+      const totalSisa = totalPo - totalKeluarWithPo;
+
+      document.getElementById('stat-proyek').textContent = filteredProjects.length;
+      document.getElementById('stat-po').textContent = formatRupiah(totalPo);
+      document.getElementById('stat-keluar').textContent = formatRupiah(totalKeluar);
+      const statSisaEl = document.getElementById('stat-sisa');
+      statSisaEl.textContent = formatRupiah(totalSisa);
+      statSisaEl.className = `stat-value tabular-nums ${totalSisa < 0 ? 'text-rose' : 'text-emerald'}`;
+
+      const tbody = document.getElementById('recap-tbody');
+      const emptyState = document.getElementById('empty-state');
+      const emptyTitle = document.getElementById('empty-title');
+      const emptyDesc = document.getElementById('empty-desc');
+      const emptyBtn = document.getElementById('btn-empty-add');
+
+      if (filteredProjects.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        if (projects.length > 0 && (selectedMonth || selectedYear || selectedGroup || searchQuery)) {
+          emptyTitle.textContent = 'Tidak ada data yang cocok dengan filter';
+          emptyDesc.textContent = 'Ubah pilihan Bulan, Tahun, GROUP, atau kata kunci pencarian.';
+          emptyBtn.classList.add('hidden');
+        } else {
+          emptyTitle.textContent = 'Belum ada data proyek';
+          emptyDesc.textContent = 'Klik tombol "Tambah Proyek" untuk mulai mencatat data ops proyek (default tahun 2027).';
+          emptyBtn.classList.remove('hidden');
+        }
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      const today = getTodayISO();
+      let html = '';
+
+      filteredProjects.forEach(p => {
+        const pHasPo = hasNilaiPo(p);
+        const pGroup = getProjectGroup(p);
+        const pMonthIdx = parseInt(getProjectMonth(p), 10) - 1;
+        const pMonthLabel = (pMonthIdx >= 0 && pMonthIdx < 12) ? BULAN_ID[pMonthIdx] : '';
+        const pYear = getProjectYear(p);
+        const pTotal = p.entries.reduce((sum, e) => sum + (Number(e.danaKeluar) || 0), 0);
+        const pSisa = pHasPo ? ((Number(p.nilaiPo) || 0) - pTotal) : null;
+        const poCellHtml = pHasPo
+          ? formatRibuan(p.nilaiPo)
+          : '<span style="color:#94a3b8;font-style:italic;font-weight:500;">Belum ada</span>';
+        const entryCount = p.entries.length;
+        const spanRows = Math.max(entryCount, 1);
+
+        if (entryCount === 0) {
+          html += `
+            <tr class="row-entry">
+              <td class="cell-proyek-group">
+                <div class="proyek-name-wrap">
+                  <span>${escapeHtml(p.namaProyek)}</span>
+                  <div class="no-print" style="display:flex;gap:4px;flex-shrink:0;">
+                    <button type="button" data-action="edit-proyek" data-proyek-id="${p.id}" class="btn-icon edit" title="Edit Proyek">${ICON_PENCIL}</button>
+                    <button type="button" data-action="delete-proyek" data-proyek-id="${p.id}" class="btn-icon del" title="Hapus Proyek">${ICON_TRASH}</button>
+                  </div>
+                </div>
+              </td>
+              <td class="cell-po-group tabular-nums">${poCellHtml}</td>
+              <td class="cell-id-group">
+                <div><span class="proyek-id-pill">${escapeHtml(p.proyekId)}</span></div>
+                <div><span class="group-pill">${escapeHtml(pGroup)}</span></div>
+                <div><span class="year-pill">${pMonthLabel} ${pYear}</span></div>
+              </td>
+              <td colspan="4" class="text-center" style="color:#94a3b8;font-size:12px;font-style:italic;">Belum ada pengeluaran dicatat</td>
+            </tr>
+          `;
+        } else {
+          p.entries.forEach((entry, idx) => {
+            html += `<tr class="row-entry">`;
+            if (idx === 0) {
+              html += `
+                <td rowspan="${spanRows}" class="cell-proyek-group">
+                  <div class="proyek-name-wrap">
+                    <span>${escapeHtml(p.namaProyek)}</span>
+                    <div class="no-print" style="display:flex;gap:4px;flex-shrink:0;">
+                      <button type="button" data-action="edit-proyek" data-proyek-id="${p.id}" class="btn-icon edit" title="Edit Proyek">${ICON_PENCIL}</button>
+                      <button type="button" data-action="delete-proyek" data-proyek-id="${p.id}" class="btn-icon del" title="Hapus Proyek">${ICON_TRASH}</button>
+                    </div>
+                  </div>
+                </td>
+                <td rowspan="${spanRows}" class="cell-po-group tabular-nums">${poCellHtml}</td>
+                <td rowspan="${spanRows}" class="cell-id-group">
+                  <div><span class="proyek-id-pill">${escapeHtml(p.proyekId)}</span></div>
+                  <div><span class="group-pill">${escapeHtml(pGroup)}</span></div>
+                  <div><span class="year-pill">${pMonthLabel} ${pYear}</span></div>
+                </td>
+              `;
+            }
+            html += `
+              <td class="text-center nowrap" style="color:#334155;">${formatTanggalID(entry.tanggal)}</td>
+              <td class="text-right tabular-nums" style="font-weight:500;color:#0f172a;">${formatRibuan(entry.danaKeluar)}</td>
+              <td style="color:#334155;">${escapeHtml(entry.keterangan)}</td>
+              <td class="text-center no-print" style="padding:8px 10px;">
+                <div style="display:inline-flex;align-items:center;gap:4px;">
+                  <button type="button" data-action="edit-entry" data-proyek-id="${p.id}" data-entry-id="${entry.id}" class="btn-icon edit" title="Edit Baris">${ICON_PENCIL}</button>
+                  <button type="button" data-action="delete-entry" data-proyek-id="${p.id}" data-entry-id="${entry.id}" class="btn-icon del" title="Hapus Baris">${ICON_TRASH}</button>
+                </div>
+              </td>
+            </tr>`;
+          });
+        }
+
+        // Quick Add Row
+        html += `
+          <tr class="row-quick-add no-print">
+            <td colspan="3">
+              + Tambah pengeluaran ke <strong style="color:#334155;">${escapeHtml(p.proyekId)}</strong>:
+            </td>
+            <td>
+              <input type="date" value="${today}" data-quick-date="${p.id}" class="quick-input" />
+            </td>
+            <td>
+              <input type="text" inputmode="numeric" placeholder="Nominal..." data-quick-dana="${p.id}" class="quick-input quick-dana-input text-right tabular-nums" />
+            </td>
+            <td>
+              <input type="text" placeholder="Keterangan (mis: DANA SURVEY)..." data-quick-ket="${p.id}" class="quick-input quick-ket-input" />
+            </td>
+            <td class="text-center">
+              <button type="button" data-action="quick-add" data-proyek-id="${p.id}" class="btn-quick-add" title="Tambah Baris">${ICON_PLUS}</button>
+            </td>
+          </tr>
+        `;
+
+        // TOTAL Row
+        html += `
+          <tr class="row-total">
+            <td colspan="3" style="font-size:12px;color:#475569;">
+              <span>Sisa PO ${escapeHtml(p.proyekId)}${selectedMonth ? ' (filter bulan)' : ''}: </span>
+              ${pHasPo
+                ? `<span class="${pSisa < 0 ? 'text-rose' : 'text-emerald-dark'} tabular-nums">${formatRupiah(pSisa)}</span>`
+                : `<span style="color:#94a3b8;font-style:italic;font-weight:500;">Belum ada nilai PO</span>`
+              }
+            </td>
+            <td class="cell-total-label">TOTAL</td>
+            <td class="text-right tabular-nums" style="font-size:16px;color:#0f172a;">${formatRibuan(pTotal)}</td>
+            <td style="font-size:12px;font-weight:400;color:#64748b;">${p.entries.length} transaksi</td>
+            <td class="no-print"></td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = html;
+
+      tbody.querySelectorAll('.quick-dana-input').forEach(el => attachNumericFormatter(el));
+      tbody.querySelectorAll('.quick-ket-input').forEach(el => {
+        el.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            handleQuickAdd(el.getAttribute('data-quick-ket'));
+          }
+        });
+      });
+    }
+
+    function handleQuickAdd(projectId) {
+      const dateEl = document.querySelector(`[data-quick-date="${projectId}"]`);
+      const danaEl = document.querySelector(`[data-quick-dana="${projectId}"]`);
+      const ketEl = document.querySelector(`[data-quick-ket="${projectId}"]`);
+      if (!dateEl || !danaEl || !ketEl) return;
+
+      const tanggal = dateEl.value;
+      const danaKeluar = parseNumericInput(danaEl.value);
+      const keterangan = ketEl.value.trim();
+
+      if (!tanggal) {
+        showToast('Pilih tanggal terlebih dahulu');
+        dateEl.focus();
+        return;
+      }
+      if (danaKeluar <= 0) {
+        showToast('Isi nominal dana keluar');
+        danaEl.focus();
+        return;
+      }
+      if (!keterangan) {
+        showToast('Isi keterangan pengeluaran');
+        ketEl.focus();
+        return;
+      }
+
+      const p = projects.find(x => x.id === projectId);
+      if (!p) return;
+
+      p.entries.push({
+        id: 'e-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        tanggal,
+        danaKeluar,
+        keterangan
+      });
+
+      saveData();
+      render();
+      showToast('Pengeluaran ditambahkan');
+    }
+
+    function setPoModeUI(mode) {
+      const hasRadio = document.getElementById('po-mode-has');
+      const noneRadio = document.getElementById('po-mode-none');
+      const wrap = document.getElementById('wrap-nilai-po');
+      const poInput = document.getElementById('input-nilai-po');
+      if (mode === 'none') {
+        noneRadio.checked = true;
+        wrap.classList.add('hidden');
+        poInput.required = false;
+        poInput.disabled = true;
+      } else {
+        hasRadio.checked = true;
+        wrap.classList.remove('hidden');
+        poInput.required = true;
+        poInput.disabled = false;
+      }
+    }
+
+    function setGroupInputUI(groupVal) {
+      const groupSel = document.getElementById('input-group');
+      const customInput = document.getElementById('input-group-custom');
+      const val = String(groupVal || 'Group A').trim();
+      if (PRESET_GROUPS.includes(val)) {
+        groupSel.value = val;
+        customInput.classList.add('hidden');
+        customInput.required = false;
+        customInput.value = '';
+      } else {
+        groupSel.value = '__custom__';
+        customInput.classList.remove('hidden');
+        customInput.required = true;
+        customInput.value = val;
+      }
+    }
+
+    // Proyek Modal
+    function openProyekModal(projectId = null) {
+      const modal = document.getElementById('modal-proyek');
+      const title = document.getElementById('modal-proyek-title');
+      const editId = document.getElementById('proyek-edit-id');
+      const nameInput = document.getElementById('input-nama-proyek');
+      const idInput = document.getElementById('input-proyek-id');
+      const monthInput = document.getElementById('input-bulan');
+      const yearInput = document.getElementById('input-tahun');
+      const poInput = document.getElementById('input-nilai-po');
+
+      if (projectId) {
+        const p = projects.find(x => x.id === projectId);
+        if (!p) return;
+        title.textContent = 'Edit Data Proyek';
+        editId.value = p.id;
+        nameInput.value = p.namaProyek;
+        idInput.value = p.proyekId;
+        monthInput.value = getProjectMonth(p);
+        yearInput.value = getProjectYear(p);
+        setGroupInputUI(getProjectGroup(p));
+        if (hasNilaiPo(p)) {
+          setPoModeUI('has');
+          poInput.value = formatRibuan(p.nilaiPo);
+        } else {
+          setPoModeUI('none');
+          poInput.value = '';
+        }
+      } else {
+        title.textContent = 'Tambah Proyek Baru';
+        editId.value = '';
+        nameInput.value = '';
+        idInput.value = '';
+        monthInput.value = selectedMonth || String(new Date().getMonth() + 1).padStart(2, '0');
+        yearInput.value = selectedYear ? Number(selectedYear) : DEFAULT_YEAR;
+        setGroupInputUI(selectedGroup || 'Group A');
+        poInput.value = '';
+        setPoModeUI('has');
+      }
+
+      modal.classList.remove('hidden');
+      nameInput.focus();
+    }
+
+    function closeProyekModal() {
+      document.getElementById('modal-proyek').classList.add('hidden');
+    }
+
+    // Entry Modal
+    function openEntryModal(projectId, entryId) {
+      const p = projects.find(x => x.id === projectId);
+      if (!p) return;
+      const entry = p.entries.find(e => e.id === entryId);
+      if (!entry) return;
+
+      document.getElementById('entry-proyek-id').value = projectId;
+      document.getElementById('entry-edit-id').value = entryId;
+      document.getElementById('input-entry-tanggal').value = entry.tanggal;
+      document.getElementById('input-entry-dana').value = formatRibuan(entry.danaKeluar);
+      document.getElementById('input-entry-ket').value = entry.keterangan;
+
+      document.getElementById('modal-entry').classList.remove('hidden');
+    }
+
+    function closeEntryModal() {
+      document.getElementById('modal-entry').classList.add('hidden');
+    }
+
+    // Confirm Modal
+    function openConfirmModal(title, message, okLabel, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      document.getElementById('btn-confirm-ok').textContent = okLabel;
+      pendingConfirmAction = onConfirm;
+      document.getElementById('modal-confirm').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      pendingConfirmAction = null;
+      document.getElementById('modal-confirm').classList.add('hidden');
+    }
+
+    // =========================================================================
+    const CRC_TABLE = (() => {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) {
+          c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        t[i] = c >>> 0;
+      }
+      return t;
+    })();
+
+    function crc32(bytes) {
+      let c = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) {
+        c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+      }
+      return (c ^ 0xffffffff) >>> 0;
+    }
+
+    function buildZipStore(files) {
+      const encoder = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      files.forEach(file => {
+        const nameBytes = encoder.encode(file.name);
+        const dataBytes = typeof file.content === 'string' ? encoder.encode(file.content) : file.content;
+        const crc = crc32(dataBytes);
+        const size = dataBytes.length;
+
+        const localHeader = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(localHeader.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        localHeader.set(nameBytes, 30);
+
+        localParts.push(localHeader, dataBytes);
+
+        const centralHeader = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(centralHeader.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        centralHeader.set(nameBytes, 46);
+
+        centralParts.push(centralHeader);
+        offset += localHeader.length + size;
+      });
+
+      const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      const totalSize = offset + centralSize + eocd.length;
+      const out = new Uint8Array(totalSize);
+      let pos = 0;
+      localParts.forEach(p => { out.set(p, pos); pos += p.length; });
+      centralParts.forEach(p => { out.set(p, pos); pos += p.length; });
+      out.set(eocd, pos);
+      return out;
+    }
+
+    function sanitizeSheetName(rawName, usedNames) {
+      let base = String(rawName || 'PROYEK').replace(/[\\/?*\[\]:]/g, '_').trim();
+      if (!base) base = 'PROYEK';
+      base = base.slice(0, 31);
+      let candidate = base;
+      let counter = 2;
+      while (usedNames.has(candidate.toLowerCase())) {
+        const suffix = `_${counter}`;
+        candidate = base.slice(0, 31 - suffix.length) + suffix;
+        counter++;
+      }
+      usedNames.add(candidate.toLowerCase());
+      return candidate;
+    }
+
+    function xmlStrCell(ref, styleIdx, text) {
+      return `<c r="${ref}" s="${styleIdx}" t="inlineStr"><is><t>${escapeXml(text)}</t></is></c>`;
+    }
+
+    function xmlNumCell(ref, styleIdx, num) {
+      return `<c r="${ref}" s="${styleIdx}"><v>${Number(num) || 0}</v></c>`;
+    }
+
+    function xmlFormulaCell(ref, styleIdx, formula, cachedVal) {
+      return `<c r="${ref}" s="${styleIdx}"><f>${escapeXml(formula)}</f><v>${Number(cachedVal) || 0}</v></c>`;
+    }
+
+    function buildProjectSheetXml(p) {
+      const pHasPo = hasNilaiPo(p);
+      const entries = p.entries || [];
+      const rowCount = Math.max(entries.length, 1);
+      const startRow = 2;
+      const endRow = startRow + rowCount - 1;
+      const totalRow = endRow + 1;
+      const pTotal = entries.reduce((sum, e) => sum + (Number(e.danaKeluar) || 0), 0);
+      const pSisa = pHasPo ? ((Number(p.nilaiPo) || 0) - pTotal) : 0;
+
+      let rowsXml = '';
+
+      // Row 1: Header
+      rowsXml += `<row r="1" ht="24" customHeight="1">`
+        + xmlStrCell('A1', 1, 'NAMA PROYEK')
+        + xmlStrCell('B1', 1, 'NILAI PO')
+        + xmlStrCell('C1', 1, 'PROYEK ID')
+        + xmlStrCell('D1', 1, 'TANGGAL')
+        + xmlStrCell('E1', 1, 'DANA KELUAR')
+        + xmlStrCell('F1', 1, 'KETERANGAN')
+        + `</row>`;
+
+      // Data Rows
+      if (entries.length === 0) {
+        rowsXml += `<row r="2" ht="20" customHeight="1">`
+          + xmlStrCell('A2', 2, p.namaProyek)
+          + (pHasPo ? xmlNumCell('B2', 3, p.nilaiPo) : xmlStrCell('B2', 4, 'Belum ada'))
+          + xmlStrCell('C2', 4, p.proyekId)
+          + xmlStrCell('D2', 4, '-')
+          + xmlNumCell('E2', 3, 0)
+          + xmlStrCell('F2', 2, 'Belum ada transaksi')
+          + `</row>`;
+      } else {
+        entries.forEach((entry, idx) => {
+          const r = startRow + idx;
+          rowsXml += `<row r="${r}" ht="20" customHeight="1">`;
+          if (idx === 0) {
+            rowsXml += xmlStrCell(`A${r}`, 2, p.namaProyek);
+            rowsXml += pHasPo ? xmlNumCell(`B${r}`, 3, p.nilaiPo) : xmlStrCell(`B${r}`, 4, 'Belum ada');
+            rowsXml += xmlStrCell(`C${r}`, 4, p.proyekId);
+          } else {
+            rowsXml += `<c r="A${r}" s="2"/>`;
+            rowsXml += `<c r="B${r}" s="3"/>`;
+            rowsXml += `<c r="C${r}" s="4"/>`;
+          }
+          rowsXml += xmlStrCell(`D${r}`, 4, formatTanggalID(entry.tanggal));
+          rowsXml += xmlNumCell(`E${r}`, 3, entry.danaKeluar);
+          rowsXml += xmlStrCell(`F${r}`, 2, entry.keterangan);
+          rowsXml += `</row>`;
+        });
+      }
+
+      // TOTAL Row
+      rowsXml += `<row r="${totalRow}" ht="22" customHeight="1">`
+        + xmlStrCell(`A${totalRow}`, 7, `Sisa PO ${p.proyekId}`)
+        + (pHasPo ? xmlFormulaCell(`B${totalRow}`, 6, `B2-E${totalRow}`, pSisa) : xmlStrCell(`B${totalRow}`, 7, 'Belum ada PO'))
+        + `<c r="C${totalRow}" s="7"/>`
+        + xmlStrCell(`D${totalRow}`, 5, 'TOTAL')
+        + xmlFormulaCell(`E${totalRow}`, 6, `SUM(E2:E${endRow})`, pTotal)
+        + xmlStrCell(`F${totalRow}`, 7, `${getProjectGroup(p)} (${getProjectYear(p)}) - ${entries.length} transaksi`)
+        + `</row>`;
+
+      let mergesXml = '';
+      if (endRow > startRow) {
+        mergesXml = `<mergeCells count="3">`
+          + `<mergeCell ref="A2:A${endRow}"/>`
+          + `<mergeCell ref="B2:B${endRow}"/>`
+          + `<mergeCell ref="C2:C${endRow}"/>`
+          + `</mergeCells>`;
+      }
+
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <cols>
+    <col min="1" max="1" width="40" customWidth="1"/>
+    <col min="2" max="2" width="16" customWidth="1"/>
+    <col min="3" max="3" width="12" customWidth="1"/>
+    <col min="4" max="4" width="16" customWidth="1"/>
+    <col min="5" max="5" width="16" customWidth="1"/>
+    <col min="6" max="6" width="32" customWidth="1"/>
+  </cols>
+  <sheetData>${rowsXml}</sheetData>
+  ${mergesXml}
+</worksheet>`;
+    }
+
+    function exportXLSX() {
+      const exportList = getFilteredProjects();
+      if (exportList.length === 0) {
+        showToast('Tidak ada data untuk diekspor');
+        return;
+      }
+
+      const usedNames = new Set();
+      const sheetDefs = exportList.map((p, idx) => ({
+        sheetNum: idx + 1,
+        name: sanitizeSheetName(p.proyekId || `PROYEK_${idx + 1}`, usedNames),
+        xml: buildProjectSheetXml(p)
+      }));
+
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+  ${sheetDefs.map(s => `<Override PartName="/xl/worksheets/sheet${s.sheetNum}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('\n  ')}
+</Types>`;
+
+      const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+      const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    ${sheetDefs.map(s => `<sheet name="${escapeXml(s.name)}" sheetId="${s.sheetNum}" r:id="rId${s.sheetNum}"/>`).join('\n    ')}
+  </sheets>
+</workbook>`;
+
+      const stylesRelId = `rId${sheetDefs.length + 1}`;
+      const workbookRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  ${sheetDefs.map(s => `<Relationship Id="rId${s.sheetNum}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${s.sheetNum}.xml"/>`).join('\n  ')}
+  <Relationship Id="${stylesRelId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <numFmts count="1">
+    <numFmt numFmtId="164" formatCode="#,##0"/>
+  </numFmts>
+  <fonts count="2">
+    <font><sz val="11"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><name val="Calibri"/></font>
+  </fonts>
+  <fills count="4">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFDDEBF7"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFD9D9D9"/></patternFill></fill>
+  </fills>
+  <borders count="3">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FFBFBFBF"/></left>
+      <right style="thin"><color rgb="FFBFBFBF"/></right>
+      <top style="thin"><color rgb="FFBFBFBF"/></top>
+      <bottom style="thin"><color rgb="FFBFBFBF"/></bottom>
+      <diagonal/>
+    </border>
+    <border>
+      <left style="thin"><color rgb="FFBFBFBF"/></left>
+      <right style="thin"><color rgb="FFBFBFBF"/></right>
+      <top style="medium"><color rgb="FF00E5FF"/></top>
+      <bottom style="thin"><color rgb="FFBFBFBF"/></bottom>
+      <diagonal/>
+    </border>
+  </borders>
+  <cellStyleXfs count="1">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>
+  </cellStyleXfs>
+  <cellXfs count="8">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+      <alignment horizontal="center" vertical="center"/>
+    </xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1">
+      <alignment horizontal="left" vertical="top" wrapText="1"/>
+    </xf>
+    <xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1">
+      <alignment horizontal="right" vertical="center"/>
+    </xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1">
+      <alignment horizontal="center" vertical="top"/>
+    </xf>
+    <xf numFmtId="0" fontId="1" fillId="3" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+      <alignment horizontal="center" vertical="center"/>
+    </xf>
+    <xf numFmtId="164" fontId="1" fillId="0" borderId="2" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1">
+      <alignment horizontal="right" vertical="center"/>
+    </xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1" applyAlignment="1">
+      <alignment horizontal="left" vertical="center"/>
+    </xf>
+  </cellXfs>
+  <cellStyles count="1">
+    <cellStyle name="Normal" xfId="0" builtinId="0"/>
+  </cellStyles>
+</styleSheet>`;
+
+      const files = [
+        { name: '[Content_Types].xml', content: contentTypesXml },
+        { name: '_rels/.rels', content: rootRelsXml },
+        { name: 'xl/workbook.xml', content: workbookXml },
+        { name: 'xl/_rels/workbook.xml.rels', content: workbookRelsXml },
+        { name: 'xl/styles.xml', content: stylesXml },
+        ...sheetDefs.map(s => ({ name: `xl/worksheets/sheet${s.sheetNum}.xml`, content: s.xml }))
+      ];
+
+      const zipBytes = buildZipStore(files);
+      const blob = new Blob([zipBytes], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `data-ops-proyek-${getFilterPeriodSuffix()}-${getTodayISO()}.xlsx`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`File Excel (${sheetDefs.length} sheet) berhasil diunduh`);
+    }
+
+    // Export CSV
+    function exportCSV() {
+      const exportList = getFilteredProjects();
+      if (exportList.length === 0) {
+        showToast('Tidak ada data untuk diekspor');
+        return;
+      }
+      const rows = [['NAMA PROYEK', 'NILAI PO', 'PROYEK ID', 'GROUP', 'TAHUN', 'TANGGAL', 'DANA KELUAR', 'KETERANGAN']];
+      exportList.forEach(p => {
+        const pHasPo = hasNilaiPo(p);
+        const poVal = pHasPo ? p.nilaiPo : 'Belum ada';
+        const total = p.entries.reduce((s, e) => s + (Number(e.danaKeluar) || 0), 0);
+        const grp = getProjectGroup(p);
+        const yr = getProjectYear(p);
+        if (p.entries.length === 0) {
+          rows.push([p.namaProyek, poVal, p.proyekId, grp, yr, '-', 0, 'Belum ada transaksi']);
+        } else {
+          p.entries.forEach((entry, idx) => {
+            rows.push([
+              idx === 0 ? p.namaProyek : '',
+              idx === 0 ? poVal : '',
+              idx === 0 ? p.proyekId : '',
+              idx === 0 ? grp : '',
+              idx === 0 ? yr : '',
+              formatTanggalID(entry.tanggal),
+              entry.danaKeluar,
+              entry.keterangan
+            ]);
+          });
+        }
+        rows.push(['', '', '', '', '', 'TOTAL', total, pHasPo ? `Sisa PO: ${p.nilaiPo - total}` : 'Sisa PO: Belum ada']);
+      });
+
+      const csvContent = '\uFEFF' + rows.map(r =>
+        r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')
+      ).join('\r\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `data-ops-proyek-${getFilterPeriodSuffix()}-${getTodayISO()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File CSV berhasil diunduh');
+    }
+
+    // Backup & Restore JSON
+    function backupJSON() {
+      const dataStr = JSON.stringify(projects, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup-data-ops-proyek-${getTodayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON berhasil diunduh');
+    }
+
+    function restoreJSON(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!Array.isArray(parsed)) throw new Error('Format tidak valid');
+          projects = parsed.map(normalizeProject);
+          saveData();
+          render();
+          showToast('Data backup berhasil dimuat');
+        } catch (err) {
+          showToast('File backup tidak valid');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Event Listeners
+    document.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      loadSyncConfig();
+      attachNumericFormatter(document.getElementById('input-nilai-po'));
+      attachNumericFormatter(document.getElementById('input-entry-dana'));
+      render();
+      if (gsheetUrl) {
+        setSyncState('syncing', 'Menghubungkan...');
+        syncPull(true);
+        restartAutoRefresh();
+      } else {
+        setSyncState('local', 'Offline-Ready & Tersimpan Lokal');
+      }
+
+      document.getElementById('btn-sync-settings').addEventListener('click', openSyncModal);
+      document.getElementById('btn-close-sync-modal').addEventListener('click', closeSyncModal);
+      document.getElementById('btn-cancel-sync').addEventListener('click', closeSyncModal);
+      document.getElementById('btn-copy-gas').addEventListener('click', () => copyTextSafe(GAS_SCRIPT_TEMPLATE));
+      document.getElementById('btn-sync-refresh').addEventListener('click', () => syncPull(false));
+
+      document.getElementById('btn-sync-now').addEventListener('click', async () => {
+        const urlVal = document.getElementById('input-gsheet-url').value.trim();
+        if (!urlVal || !urlVal.startsWith('https://')) {
+          showToast('Masukkan URL Web App HTTPS yang valid');
+          return;
+        }
+        gsheetUrl = urlVal;
+        autoRefresh = document.getElementById('chk-auto-refresh').checked;
+        saveSyncConfig();
+        closeSyncModal();
+        await syncPull(false);
+        restartAutoRefresh();
+      });
+
+      document.getElementById('btn-sync-disconnect').addEventListener('click', () => {
+        gsheetUrl = '';
+        saveSyncConfig();
+        restartAutoRefresh();
+        setSyncState('local', 'Offline-Ready & Tersimpan Lokal');
+        closeSyncModal();
+        showToast('Koneksi Google Sheets diputus');
+      });
+
+      document.getElementById('btn-add-proyek').addEventListener('click', () => openProyekModal());
+      document.getElementById('btn-empty-add').addEventListener('click', () => openProyekModal());
+      document.getElementById('btn-close-proyek-modal').addEventListener('click', closeProyekModal);
+      document.getElementById('btn-cancel-proyek').addEventListener('click', closeProyekModal);
+
+      document.getElementById('btn-close-entry-modal').addEventListener('click', closeEntryModal);
+      document.getElementById('btn-cancel-entry').addEventListener('click', closeEntryModal);
+
+      document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirmModal);
+      document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+        if (typeof pendingConfirmAction === 'function') pendingConfirmAction();
+        closeConfirmModal();
+      });
+
+      document.getElementById('btn-export-xlsx').addEventListener('click', exportXLSX);
+      document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
+      document.getElementById('btn-backup-json').addEventListener('click', backupJSON);
+      const restoreInput = document.getElementById('input-restore-file');
+      document.getElementById('btn-restore-json').addEventListener('click', () => restoreInput.click());
+      restoreInput.addEventListener('change', e => {
+        if (e.target.files && e.target.files[0]) {
+          restoreJSON(e.target.files[0]);
+          e.target.value = '';
+        }
+      });
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+      document.getElementById('btn-clear-all').addEventListener('click', () => {
+        openPasswordModal();
+      });
+
+      document.getElementById('btn-switch-change-pwd').addEventListener('click', () => {
+        setPasswordModalMode('change');
+      });
+
+      document.getElementById('btn-close-password-modal').addEventListener('click', closePasswordModal);
+      document.getElementById('btn-password-cancel').addEventListener('click', () => {
+        if (passwordModalMode === 'change') {
+          setPasswordModalMode('verify');
+        } else {
+          closePasswordModal();
+        }
+      });
+
+      // Tutup modal password saat klik backdrop
+      document.getElementById('modal-password').addEventListener('click', e => {
+        if (e.target.id === 'modal-password') closePasswordModal();
+      });
+
+      // Tutup modal password dengan tombol ESC
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          const pwdModal = document.getElementById('modal-password');
+          if (pwdModal && !pwdModal.classList.contains('hidden')) {
+            closePasswordModal();
+          }
+        }
+      });
+
+      document.getElementById('form-password').addEventListener('submit', e => {
+        e.preventDefault();
+        const storedPwd = getStoredClearPassword();
+
+        if (passwordModalMode === 'create') {
+          const newPwdEl = document.getElementById('input-new-password');
+          const confirmPwdEl = document.getElementById('input-confirm-password');
+          const newPwd = newPwdEl.value;
+          const confirmPwd = confirmPwdEl.value;
+
+          if (newPwd.length < 4) {
+            showPasswordError('Password baru minimal 4 karakter.', newPwdEl);
+            return;
+          }
+          if (newPwd !== confirmPwd) {
+            showPasswordError('Konfirmasi password tidak cocok.', confirmPwdEl);
+            return;
+          }
+          setStoredClearPassword(newPwd);
+          closePasswordModal();
+          showToast('Password berhasil dibuat');
+          return;
+        }
+
+        if (passwordModalMode === 'change') {
+          const oldPwdEl = document.getElementById('input-old-password');
+          const newPwdEl = document.getElementById('input-change-new-password');
+          const confirmPwdEl = document.getElementById('input-change-confirm-password');
+          const oldPwd = oldPwdEl.value;
+          const newPwd = newPwdEl.value;
+          const confirmPwd = confirmPwdEl.value;
+
+          if (oldPwd !== storedPwd) {
+            showPasswordError('Password lama salah!', oldPwdEl);
+            return;
+          }
+          if (newPwd.length < 4) {
+            showPasswordError('Password baru minimal 4 karakter.', newPwdEl);
+            return;
+          }
+          if (newPwd !== confirmPwd) {
+            showPasswordError('Konfirmasi password baru tidak cocok.', confirmPwdEl);
+            return;
+          }
+          setStoredClearPassword(newPwd);
+          closePasswordModal();
+          showToast('Password berhasil diganti');
+          return;
+        }
+
+        // Mode: verify
+        const input = document.getElementById('input-clear-password');
+        if (input.value !== storedPwd) {
+          showPasswordError('Password salah! Silakan coba lagi.', input);
+          return;
+        }
+        closePasswordModal();
+        if (projects.length === 0) {
+          showToast('Data sudah kosong');
+          return;
+        }
+        openConfirmModal(
+          'Kosongkan Semua Data?',
+          'Seluruh data proyek dan pengeluaran lokal akan dihapus permanen. Pastikan sudah backup jika diperlukan.',
+          'Ya, Kosongkan',
+          () => {
+            projects = [];
+            saveData();
+            render();
+            showToast('Semua data dikosongkan');
+          }
+        );
+      });
+
+      const searchInput = document.getElementById('search-input');
+      const clearSearchBtn = document.getElementById('btn-clear-search');
+      searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value;
+        clearSearchBtn.classList.toggle('hidden', !searchQuery);
+        render();
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        clearSearchBtn.classList.add('hidden');
+        render();
+      });
+
+      document.getElementById('filter-group').addEventListener('change', e => {
+        selectedGroup = e.target.value;
+        render();
+      });
+
+      document.getElementById('filter-bulan').addEventListener('change', e => {
+        selectedMonth = e.target.value;
+        render();
+      });
+
+      document.getElementById('filter-tahun').addEventListener('change', e => {
+        selectedYear = e.target.value;
+        render();
+      });
+
+      document.getElementById('input-group').addEventListener('change', e => {
+        const customInput = document.getElementById('input-group-custom');
+        if (e.target.value === '__custom__') {
+          customInput.classList.remove('hidden');
+          customInput.required = true;
+          customInput.focus();
+        } else {
+          customInput.classList.add('hidden');
+          customInput.required = false;
+        }
+      });
+
+      document.querySelectorAll('input[name="po-mode"]').forEach(radio => {
+        radio.addEventListener('change', () => setPoModeUI(radio.value));
+      });
+
+      document.getElementById('form-proyek').addEventListener('submit', e => {
+        e.preventDefault();
+        const editId = document.getElementById('proyek-edit-id').value;
+        const namaProyek = document.getElementById('input-nama-proyek').value.trim();
+        const proyekId = document.getElementById('input-proyek-id').value.trim().toUpperCase();
+        const bulan = document.getElementById('input-bulan').value || '01';
+        const tahun = parseInt(document.getElementById('input-tahun').value, 10) || DEFAULT_YEAR;
+        const groupSelVal = document.getElementById('input-group').value;
+        const group = groupSelVal === '__custom__'
+          ? (document.getElementById('input-group-custom').value.trim() || 'Lainnya')
+          : groupSelVal;
+        const poModeEl = document.querySelector('input[name="po-mode"]:checked');
+        const poMode = poModeEl ? poModeEl.value : 'has';
+        const nilaiPo = poMode === 'none' ? null : parseNumericInput(document.getElementById('input-nilai-po').value);
+
+        if (!namaProyek || !proyekId) return;
+
+        if (editId) {
+          const p = projects.find(x => x.id === editId);
+          if (p) {
+            p.namaProyek = namaProyek;
+            p.proyekId = proyekId;
+            p.group = group;
+            p.bulan = bulan;
+            p.tahun = tahun;
+            p.nilaiPo = nilaiPo;
+          }
+          showToast('Data proyek diperbarui');
+        } else {
+          projects.push({
+            id: 'prj-' + Date.now(),
+            namaProyek,
+            proyekId,
+            group,
+            bulan,
+            tahun,
+            nilaiPo,
+            entries: []
+          });
+          showToast('Proyek baru ditambahkan');
+        }
+        saveData();
+        closeProyekModal();
+        render();
+      });
+
+      document.getElementById('form-entry').addEventListener('submit', e => {
+        e.preventDefault();
+        const projectId = document.getElementById('entry-proyek-id').value;
+        const entryId = document.getElementById('entry-edit-id').value;
+        const tanggal = document.getElementById('input-entry-tanggal').value;
+        const danaKeluar = parseNumericInput(document.getElementById('input-entry-dana').value);
+        const keterangan = document.getElementById('input-entry-ket').value.trim();
+
+        const p = projects.find(x => x.id === projectId);
+        if (!p) return;
+        const entry = p.entries.find(en => en.id === entryId);
+        if (!entry) return;
+
+        entry.tanggal = tanggal;
+        entry.danaKeluar = danaKeluar;
+        entry.keterangan = keterangan;
+
+        saveData();
+        closeEntryModal();
+        render();
+        showToast('Pengeluaran diperbarui');
+      });
+
+      document.getElementById('recap-tbody').addEventListener('click', e => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const projectId = btn.getAttribute('data-proyek-id');
+        const entryId = btn.getAttribute('data-entry-id');
+
+        if (action === 'quick-add') {
+          handleQuickAdd(projectId);
+        } else if (action === 'edit-proyek') {
+          openProyekModal(projectId);
+        } else if (action === 'delete-proyek') {
+          const p = projects.find(x => x.id === projectId);
+          openConfirmModal(
+            'Hapus Proyek?',
+            `Hapus "${p ? p.namaProyek : ''}" beserta seluruh catatan pengeluarannya?`,
+            'Ya, Hapus',
+            () => {
+              projects = projects.filter(x => x.id !== projectId);
+              saveData();
+              render();
+              showToast('Proyek dihapus');
+            }
+          );
+        } else if (action === 'edit-entry') {
+          openEntryModal(projectId, entryId);
+        } else if (action === 'delete-entry') {
+          openConfirmModal(
+            'Hapus Pengeluaran?',
+            'Baris pengeluaran ini akan dihapus dari rekap.',
+            'Ya, Hapus',
+            () => {
+              const p = projects.find(x => x.id === projectId);
+              if (p) {
+                p.entries = p.entries.filter(en => en.id !== entryId);
+                saveData();
+                render();
+                showToast('Baris dihapus');
+              }
+            }
+          );
+        }
+      });
+    });
+  </script>
+</body>
+</html>

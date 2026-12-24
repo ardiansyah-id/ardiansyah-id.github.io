@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portofolio | Ardiansyah</title>
+
+    <!-- Nanti file CSS kita hubungkan di sini -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- 1. HEADER & NAVIGASI -->
+    <header id="header">
+      <nav class="navbar">
+        <a href="#hero" class="logo">
+          <span class="logo-badge">A</span>
+          <span class="logo-text">Ardiansyah</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#keahlian">Keahlian</a></li>
+          <li><a href="#proyek">Proyek</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+        <!-- Tombol menu untuk layar HP (nanti digerakkan pakai JS) -->
+        <button id="menu-toggle" aria-label="Buka menu">☰</button>
+      </nav>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main>
+      <!-- 2. HERO / PERKENALAN SINGKAT -->
+      <section id="hero" class="hero">
+        <div class="hero-container">
+          <div class="hero-content">
+            <p class="sapaan">Halo, saya</p>
+            <h1>Ardiansyah</h1>
+            <p class="profesi">Bekerja dan Kuliah</p>
+            <div class="hero-actions">
+              <a href="#proyek" class="btn-primary">Lihat Proyek</a>
+              <a href="#kontak" class="btn-secondary">Hubungi Saya</a>
+            </div>
+          </div>
+          <div class="hero-card">
+            <img src="Ardiansyah.png" alt="Foto Ardiansyah" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. TENTANG SAYA -->
+      <section id="tentang" class="tentang">
+        <div class="container reveal">
+          <h2>Tentang Saya</h2>
+          <p class="card">
+            Saat ini saya aktif bekerja sambil berkuliah, dan senang merancang
+            web yang benar-benar membantu kebutuhan kerja sehari-hari. Bagi
+            saya, web yang bagus itu tidak cuma keren dilihat, tapi juga gampang
+            dipakai dan langsung beres urusannya.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. KEAHLIAN / SKILLS -->
+      <section id="keahlian" class="keahlian">
+        <div class="container reveal">
+          <h2>Keahlian</h2>
+          <ul class="skill-list">
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript</li>
+            <li>Microsoft Excel</li>
+            <li>Video Editing</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5. DAFTAR PROYEK -->
+      <section id="proyek" class="proyek">
+        <div class="container reveal">
+          <h2>Proyek Pilihan</h2>
+          <div class="proyek-grid">
+            <article class="proyek-card">
+              <h3>Pencatatan Keuangan Proyek</h3>
+              <p>
+                Aplikasi web untuk membantu kamu mencatat dan memantau data
+                operasioanl serta keuangan proyek secara lebih teratur.
+              </p>
+              <a
+                href="Proyek/Data_ops_proyek.html"
+                target="_blank"
+                rel="noopener"
+                >Lihat Detail</a
+              >
+            </article>
+
+            <article class="proyek-card">
+              <h3>Invoice Pro</h3>
+              <p>
+                Aplikasi web pembuat invoice yang praktis dan cepat, dilengkapi
+                fitur expor Ke Excel agar laporan lebih mudah kamu kelola.
+              </p>
+              <a
+                href="Proyek/invoicepro_aplikasi_pembuat_invoice_export_excel.html"
+                target="_blank"
+                rel="noopener"
+                >Lihat Detail</a
+              >
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. KONTAK -->
+      <section id="kontak" class="kontak">
+        <div class="container reveal">
+          <h2>Kontak</h2>
+          <p>
+            Tertarik bekerja sama atau sekadar menyapa? Kirim pesan di bawah
+            ini:
+          </p>
+
+          <form id="contact-form">
+            <div class="form-group">
+              <label for="nama">Nama</label>
+              <input
+                type="text"
+                id="nama"
+                name="nama"
+                placeholder="Nama kamu"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="email@contoh.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="pesan">Pesan</label>
+              <textarea
+                id="pesan"
+                name="pesan"
+                rows="4"
+                placeholder="Tulis pesanmu..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit">Kirim via WhatsApp</button>
+              <button type="button" id="btn-email" class="btn-email">
+                Kirim via Email
+              </button>
+            </div>
+            <p id="form-status" class="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- 7. FOOTER -->
+    <footer id="footer">
+      <div class="container">
+        <p>&copy; 2026 Ardiansyah. Dibuat di sela waktu bekerja dan kuliah.</p>
+        <div class="social-links">
+          <a
+            href="https://github.com/ardiansyah-id"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+          <a
+            href="https://www.instagram.com/rdnshansar"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Instagram</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- file JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>
